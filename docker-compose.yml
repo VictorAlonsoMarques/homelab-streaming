@@ -1,0 +1,166 @@
+services:
+  acestream:
+    image: magnetikonline/acestream-server:latest
+    container_name: acestream
+    restart: unless-stopped
+    network_mode: host
+
+  aceproxy:
+    image: python:3-slim
+    container_name: aceproxy
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /opt/streaming/aceproxy_v3.py:/aceproxy.py:ro
+      - /opt/streaming:/opt/streaming:rw
+    command: python3 /aceproxy.py
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - /opt/streaming:/opt/streaming:rw
+      - /opt/media:/opt/media:ro
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - radarr-config:/config
+      - /opt/media:/opt/media
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - sonarr-config:/config
+      - /opt/media:/opt/media
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - prowlarr-config:/config
+      - /opt/streaming/prowlarr-defs/1337x.yml:/config/Definitions/1337x.yml:ro
+      - /opt/streaming/prowlarr-defs/thepiratebay.yml:/config/Definitions/thepiratebay.yml:ro
+      - /opt/streaming/prowlarr-defs/eztv.yml:/config/Definitions/eztv.yml:ro
+      - /opt/streaming/prowlarr-defs/limetorrents.yml:/config/Definitions/limetorrents.yml:ro
+      - /opt/streaming/prowlarr-defs/torrentgalaxyclone.yml:/config/Definitions/torrentgalaxyclone.yml:ro
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+      - WEBUI_PORT=8080
+    volumes:
+      - qbittorrent-config:/config
+      - /opt/media:/opt/media
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - LOG_LEVEL=info
+      - TZ=Europe/Madrid
+
+  tdarr:
+    image: ghcr.io/haveagitgat/tdarr:latest
+    container_name: tdarr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Europe/Madrid
+      - PUID=1000
+      - PGID=1000
+      - UMASK_SET=002
+      - serverIP=0.0.0.0
+      - serverPort=8266
+      - webUIPort=8265
+      - internalNode=true
+      - inContainer=true
+      - ffmpegVersion=7
+      - nodeName=InternalNode
+    volumes:
+      - tdarr-server:/app/server
+      - tdarr-logs:/app/logs
+      - /opt/media:/opt/media
+      - /tmp/tdarr-transcode:/temp
+
+  radarr4k:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr4k
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - radarr4k-config:/config
+      - /opt/media:/opt/media
+
+  jellyseerr:
+    image: fallenbagel/jellyseerr:latest
+    container_name: jellyseerr
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - LOG_LEVEL=info
+      - TZ=Europe/Madrid
+      - PORT=5055
+    volumes:
+      - jellyseerr-config:/app/config
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - HOMEPAGE_ALLOWED_HOSTS=homepage.alonsite.es,localhost,10.10.10.21
+    volumes:
+      - /opt/streaming/homepage:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:
+  radarr-config:
+  sonarr-config:
+  prowlarr-config:
+  qbittorrent-config:
+  tdarr-server:
+  tdarr-logs:
+  radarr4k-config:
+  jellyseerr-config:

@@ -1,0 +1,13 @@
+# Logs
+*.log
+update.log
+monitor.log
+
+# Playlist dinámica (se regenera sola)
+playlist.m3u
+
+# Backups temporales
+*.bak
+
+# Homepage logs
+homepage/logs/

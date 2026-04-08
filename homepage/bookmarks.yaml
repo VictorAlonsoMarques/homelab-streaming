@@ -1,0 +1,14 @@
+---
+- Social:
+    - TikTok:
+        - href: https://www.tiktok.com
+          icon: tiktok.png
+    - Instagram:
+        - href: https://www.instagram.com
+          icon: instagram.png
+    - YouTube:
+        - href: https://www.youtube.com
+          icon: youtube.png
+    - GitHub:
+        - href: https://github.com
+          icon: github-light.png

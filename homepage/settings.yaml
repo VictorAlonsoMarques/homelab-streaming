@@ -1,0 +1,15 @@
+---
+title: Alonsite Homelab
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Multimedia:
+    style: row
+    columns: 2
+  "*arr":
+    style: row
+    columns: 4
+  Social:
+    style: row
+    columns: 4

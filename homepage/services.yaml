@@ -1,0 +1,63 @@
+---
+- Multimedia:
+    - Jellyfin:
+        href: https://jellyfin.alonsite.es
+        icon: jellyfin.png
+        description: Media Server
+        widget:
+          type: jellyfin
+          url: http://localhost:8096
+          key: 7cedee5efc8d40a6aacdc6d8a7e9bc51
+          enableBlocks: true
+          enableNowPlaying: true
+    - Jellyseerr:
+        href: https://jellyseerr.alonsite.es
+        icon: jellyseerr.png
+        description: Peticiones de contenido
+
+- Descargas:
+    - Radarr:
+        href: https://radarr.alonsite.es
+        icon: radarr.png
+        description: Peliculas HD
+        widget:
+          type: radarr
+          url: http://localhost:7878
+          key: 6d5bbef88bc74382b7dcb61158bc7ad2
+    - Radarr 4K:
+        href: https://radarr4k.alonsite.es
+        icon: radarr.png
+        description: Peliculas 4K
+        widget:
+          type: radarr
+          url: http://localhost:7879
+          key: 9b1bb43873844431b17b32c9fa27ecaf
+    - Sonarr:
+        href: https://sonarr.alonsite.es
+        icon: sonarr.png
+        description: Series
+        widget:
+          type: sonarr
+          url: http://localhost:8989
+          key: 696a177c91c241cba18d20988be79373
+    - Prowlarr:
+        href: https://prowlarr.alonsite.es
+        icon: prowlarr.png
+        description: Indexadores
+        widget:
+          type: prowlarr
+          url: http://localhost:9696
+          key: 802e11589fdb48aa9649419f36824191
+    - qBittorrent:
+        href: https://qbittorrent.alonsite.es
+        icon: qbittorrent.png
+        description: Descargas
+        widget:
+          type: qbittorrent
+          url: http://localhost:8080
+          username: admin
+          password: streaming123
+    - Tdarr:
+        href: http://10.10.10.21:8265
+        icon: tdarr.png
+        description: Transcodificacion
